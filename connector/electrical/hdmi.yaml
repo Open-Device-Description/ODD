@@ -1,0 +1,106 @@
+id: hdmi
+
+name: High-Definition Multimedia Interface
+
+short_name: HDMI
+
+description: >
+  A family of compact electrical connectors designed to carry digital
+  audiovisual signals and related communication channels between
+  compatible devices.
+
+status: active
+
+category: electrical
+
+version: 1
+
+aliases:
+
+  - HDMI
+
+# --------------------------------------------------------------------------
+# Physical Characteristics
+# --------------------------------------------------------------------------
+
+physical:
+
+  contact_count: 19
+
+  locking: false
+
+  hot_pluggable: true
+
+  gender:
+
+    typical_device: female
+
+# --------------------------------------------------------------------------
+# Relationships
+# --------------------------------------------------------------------------
+
+relationships:
+
+  variants:
+
+    - hdmi-type-a
+    - hdmi-type-c
+    - hdmi-type-d
+    - hdmi-type-e
+
+  signals:
+
+    - hdmi
+
+  protocols:
+
+    - cec
+    - edid
+    - hdcp
+    - arc
+    - earc
+
+# --------------------------------------------------------------------------
+# Typical Usage
+# --------------------------------------------------------------------------
+
+typical_usage:
+
+  - consumer-video
+
+  - professional-video
+
+  - presentation
+
+  - monitoring
+
+# --------------------------------------------------------------------------
+# Notes
+# --------------------------------------------------------------------------
+
+notes:
+
+  - Individual implementations may expose only a subset of HDMI features.
+  - Device objects may override or extend usage where required.
+
+# --------------------------------------------------------------------------
+# References
+# --------------------------------------------------------------------------
+
+references:
+
+  standards:
+
+    - HDMI Specification
+
+  manufacturers:
+
+    - HDMI Forum
+
+# --------------------------------------------------------------------------
+# Validation
+# --------------------------------------------------------------------------
+
+validation:
+
+  schema_version: 1.0

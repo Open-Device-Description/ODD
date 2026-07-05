@@ -1,0 +1,331 @@
+id: blackmagic-design-streaming-encoder-hd
+
+name: Blackmagic Streaming Encoder HD
+
+manufacturer: blackmagic-design
+
+category:
+  - encoder
+  - streaming-device
+
+description: >
+  Hardware encoder designed to convert SDI video into IP-based streaming
+  formats for broadcast, AV and production workflows.
+
+notes:
+  - Front-panel USB-C connector is intended for configuration and firmware updates.
+  - Rear USB-C connector presents as a USB webcam output.
+
+# --------------------------------------------------------------------------
+# Physical Interfaces
+# --------------------------------------------------------------------------
+
+connectors:
+
+  - id: sdi-input-1
+    type: bnc
+    signal: sdi
+    direction: input
+    usage:
+      - programme-video
+
+  - id: sdi-output-1
+    type: bnc
+    signal: sdi
+    direction: output
+    usage:
+      - monitor
+
+  - id: sdi-output-2
+    type: bnc
+    signal: sdi
+    direction: output
+    usage:
+      - loop-output
+
+  - id: hdmi-output-1
+    type: hdmi
+    signal: hdmi
+    direction: output
+    usage:
+      - monitor
+
+  - id: ethernet-1
+    type: rj45
+    signal: ethernet
+    direction: bidirectional
+    usage:
+      - management
+      - streaming
+      - api-control
+
+  - id: usb-c-front
+    type: usb-c
+    signal: usb
+    direction: input
+
+    usage:
+      - configuration
+
+    notes:
+      - Front panel connector.
+
+  - id: usb-c-rear
+    type: usb-c
+    signal: usb
+    direction: output
+
+    usage:
+      - webcam-output
+
+    notes:
+      - Enumerates as a USB webcam.
+
+  - id: mains
+    type: c14
+    signal: power
+    direction: input
+
+    implementation:
+      voltage:
+        min: 100
+        max: 240
+      frequency:
+        min: 50
+        max: 60
+      power_type: ac
+      max_power_w: 21
+
+  - id: dc-input
+    type: xlr4
+    signal: power
+    direction: input
+
+    implementation:
+      voltage: 12
+      power_type: dc
+      max_power_w: 21
+
+# --------------------------------------------------------------------------
+# Device Capabilities
+# --------------------------------------------------------------------------
+
+capabilities:
+
+  media:
+    encoder: true
+    streaming: true
+
+  network:
+    remote_management: true
+
+  usb:
+    webcam_output: true
+
+# --------------------------------------------------------------------------
+# Device Implementations
+# --------------------------------------------------------------------------
+
+implementations:
+
+  sdi-input-1:
+
+    video:
+
+      resolutions:
+        - 2160p
+        - 1080p
+        - 1080i
+        - 720p
+
+      frame_rates:
+        - 23.976
+        - 24
+        - 25
+        - 29.97
+        - 30
+        - 50
+        - 59.94
+        - 60
+
+      colourspaces:
+        - rec709
+        - rec2020
+
+      embedded_audio:
+        channels: 16
+
+      notes:
+        - Supports SMPTE Level A and Level B inputs.
+
+  sdi-output-1:
+
+    video:
+
+      resolutions:
+        - 1080p
+        - 1080i
+        - 720p
+
+      embedded_audio:
+        channels: 16
+
+  sdi-output-2:
+
+    implementation:
+      mirrors: sdi-output-1
+
+  hdmi-output-1:
+
+    video:
+
+      resolutions:
+        - 1080p
+        - 1080i
+        - 720p
+
+    capabilities:
+      - embedded-audio
+
+# --------------------------------------------------------------------------
+# Network Services
+# --------------------------------------------------------------------------
+
+network_services:
+
+  streaming:
+
+    protocols:
+
+      - protocol: rtmp
+
+        implementation:
+
+          codecs:
+
+            video:
+              - h264
+
+            audio:
+              - aac
+
+      - protocol: srt
+
+        implementation:
+
+          codecs:
+
+            video:
+              - h264
+              - h265
+
+    features:
+
+      accessibility:
+
+        captions:
+
+          standards:
+
+            - cea-608
+            - cea-708
+
+# --------------------------------------------------------------------------
+# Protocol References
+# --------------------------------------------------------------------------
+
+protocols:
+
+  - ethernet
+  - tcp
+  - http
+  - rtmp
+  - srt
+
+# --------------------------------------------------------------------------
+# API References
+# --------------------------------------------------------------------------
+
+apis:
+
+  - blackmagic-streaming-api
+
+# --------------------------------------------------------------------------
+# Physical Characteristics
+# --------------------------------------------------------------------------
+
+physical:
+
+  dimensions_mm:
+
+    width: 140
+
+    height: 44
+
+    depth: 175.5
+
+  weight_g: 755
+
+  operating_temperature_c:
+
+    min: 0
+
+    max: 40
+
+  storage_temperature_c:
+
+    min: -20
+
+    max: 45
+
+  maximum_power_w: 21
+
+# --------------------------------------------------------------------------
+# Constraints
+# --------------------------------------------------------------------------
+
+constraints:
+
+  - single-input
+  - single-stream
+  - usb-output-mirrors-programme
+  - no-simultaneous-multi-encode
+
+# --------------------------------------------------------------------------
+# Firmware
+# --------------------------------------------------------------------------
+
+firmware:
+
+  versions:
+    - version: "4.2.3"
+      release_date: "2026-04-28"
+    - version: "4.2.4"
+      release_date: "2026-06-23"
+      notes:
+        - Stability release.
+
+  notes:
+    - API behaviour may change between firmware releases.
+
+# --------------------------------------------------------------------------
+# References
+# --------------------------------------------------------------------------
+
+references:
+
+  manufacturer:
+
+    - blackmagic-design
+
+  documentation:
+
+    - https://www.blackmagicdesign.com/uk/products/blackmagicstreamingprocessors/techspecs/W-WPR-07
+
+# --------------------------------------------------------------------------
+# Validation
+# --------------------------------------------------------------------------
+
+validation:
+
+  schema_version: 1.0
